@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  /* ── Brand palette ── */
+  --coral: #ff6b47;
+  --coral-light: #ff8c70;
+  --coral-dark: #e8542e;
+  --sea: #0ea5e9;
+  --sea-light: #38bdf8;
+  --sea-dark: #0284c7;
+  --gold: #f59e0b;
+  --emerald: #10b981;
+  /* ── Surface tokens ── */
+  --surface-base: #fffdf9;
+  --surface-card: rgba(255, 255, 255, 0.88);
+  --surface-glass: rgba(255, 255, 255, 0.80);
+  --border-subtle: rgba(148, 163, 184, 0.18);
+  --border-card: rgba(255, 255, 255, 0.72);
+  /* ── Shadow tokens ── */
+  --shadow-card: 0 2px 20px -4px rgba(0, 0, 0, 0.07), 0 1px 4px -2px rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 8px 32px -8px rgba(0, 0, 0, 0.12), 0 2px 8px -3px rgba(0, 0, 0, 0.06);
+  --shadow-float: 0 20px 60px -12px rgba(0, 0, 0, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(255, 107, 71, 0.10), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 90%, rgba(14, 165, 233, 0.08), transparent),
+    linear-gradient(180deg, #fffdf9 0%, #ffffff 35%, #f8faff 100%);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-playfair), serif;
+}
+
+::selection {
+  background: rgba(255, 122, 89, 0.22);
+}
+
+/* ── Gradient text ── */
+.gradient-text {
+  background: linear-gradient(135deg, #ff6b47 0%, #f97316 45%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hero overlay gradient */
+.hero-gradient {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 247, 237, 0.85) 0%,
+    rgba(255, 247, 237, 0.55) 30%,
+    rgba(255, 247, 237, 0.35) 60%,
+    rgba(255, 247, 237, 0.75) 100%
+  );
+}
+
+/* ── Skeleton shimmer ── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e8edf4 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border-radius: 12px;
+}
+
+/* ── AI progress pulse ── */
+@keyframes progressPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* ── Float animation ── */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ── Print styles for PDF export ── */
+@media print {
+  body { background: white !important; }
+  .no-print { display: none !important; }
+  .print-break { page-break-after: always; }
+  .glass-panel { border: 1px solid #e2e8f0 !important; box-shadow: none !important; }
+  nav, footer, .no-print { display: none !important; }
+}
+
+/* Smooth focus ring for inputs */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 122, 89, 0.18);
+}
+
+/* ── Budget bar grow ── */
+@keyframes growWidth {
+  from { width: 0%; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+@layer components {
+  /* Cards & surfaces */
+  .glass-panel {
+    @apply rounded-[28px] border border-white/70 bg-white/80 shadow-soft backdrop-blur-xl;
+  }
+  .card-surface {
+    @apply rounded-2xl border border-slate-200/60 bg-white shadow-sm;
+  }
+
+  /* Typography scale */
+  .section-title {
+    @apply text-3xl font-semibold tracking-tight text-slate-900 md:text-4xl;
+  }
+  .section-copy {
+    @apply max-w-2xl text-sm leading-7 text-slate-600 md:text-base;
+  }
+
+  /* Badge pills */
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/70 bg-white px-4 py-2
+           text-xs font-semibold uppercase tracking-[0.20em] text-slate-600 shadow-sm;
+  }
+  .pill-coral {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-coral/10 px-3 py-1.5
+           text-[11px] font-semibold uppercase tracking-wider text-coral;
+  }
+  .pill-sea {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-sea/10 px-3 py-1.5
+           text-[11px] font-semibold uppercase tracking-wider text-sea;
+  }
+  .pill-gold {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1.5
+           text-[11px] font-semibold uppercase tracking-wider text-amber-600;
+  }
+
+  /* Form inputs */
+  .form-input {
+    @apply w-full rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 text-sm text-slate-800
+           placeholder:text-slate-400 transition-all duration-200
+           focus:border-coral/40 focus:bg-white;
+  }
+
+  /* Toggle chips */
+  .chip {
+    @apply inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200/80
+           bg-white/80 px-4 py-2 text-xs font-medium text-slate-600 select-none
+           transition-all duration-200 hover:border-coral/30 hover:bg-coral/5 hover:text-slate-800;
+  }
+  .chip-active {
+    @apply border-coral/40 bg-coral/10 font-semibold text-coral shadow-sm;
+  }
+  .chip-sea {
+    @apply border-sea/40 bg-sea/10 font-semibold text-sea shadow-sm;
+  }
+
+  /* Segment type badge */
+  .segment-badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider;
+  }
+
+  /* Primary CTA */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-coral to-orange-400
+           px-6 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200
+           hover:shadow-lg hover:scale-[1.03] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  /* Ghost button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white
+           px-5 py-2.5 text-sm font-medium text-slate-700 transition-all duration-200
+           hover:bg-slate-50 hover:border-slate-300 active:scale-95;
+  }
+
+  /* Budget bar */
+  .budget-bar-fill {
+    animation: growWidth 0.9s ease-out forwards;
+  }
+
+  /* AI progress step */
+  .progress-step-active {
+    animation: progressPulse 1.4s ease-in-out infinite;
+  }
+}
